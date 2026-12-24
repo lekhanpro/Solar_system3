@@ -49,6 +49,8 @@ Jamie Coulter
    background-size: 1140px 910px !important;
    top: auto;
    bottom: -920px;
+   left: calc(50% - 600px);
+   right: auto;
  }
  body .solar_systm .planet .moon {
    height: 200px;
@@ -84,12 +86,16 @@ Jamie Coulter
      background-position-y: 0px;
    }
    to {
-     background-position-y: -1000px;
+     background-position-y: -910px;
    }
  }
  
  body .solar {
    position: absolute;
+   top: 27px;
+   left: 0;
+   /* The tilted planets sit partly behind this plane, so it must not catch clicks */
+   pointer-events: none;
    transform: rotatex(-20deg);
    perspective: 800px;
    width: 100%;
@@ -109,10 +115,17 @@ Jamie Coulter
    bottom: 282px;
  }
  
+ html {
+   overflow: hidden;
+ }
+
  body {
+   position: relative;
+   margin: 0;
    overflow: hidden;
    background: black;
    height: 100vh;
+   height: 100dvh;
    font-family: "Montserrat", sans-serif;
  }
  body .logo {
@@ -169,7 +182,7 @@ Jamie Coulter
    position: absolute;
    cursor: pointer;
    left: 90px;
-   z-index: 2;
+   z-index: 13;
  }
  body label.menu:after {
    display: block;
@@ -283,11 +296,37 @@ Jamie Coulter
  body label.menu:nth-of-type(9) {
    top: calc(50vh + 100px + ((14px + 34px) * 9) + 0px - 369px);
  }
+ /* Visually hidden, but focusable while their planet is selected */
  body input.read {
-   display: none;
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 1px;
+   height: 1px;
+   margin: 0;
+   opacity: 0;
+   pointer-events: none;
+   visibility: hidden;
+ }
+ #mercury:checked ~ [name=mercuryRead],
+ #venus:checked ~ [name=venusRead],
+ #earth:checked ~ [name=earthRead],
+ #mars:checked ~ [name=marsRead],
+ #jupiter:checked ~ [name=jupiterRead],
+ #saturn:checked ~ [name=saturnRead],
+ #uranus:checked ~ [name=uranusRead],
+ #neptune:checked ~ [name=neptuneRead],
+ #pluto:checked ~ [name=plutoRead] {
+   visibility: visible;
+ }
+ body input[name=planet]:focus-visible + label.menu,
+ body:has(.read:focus-visible) .planet_description a {
+   outline: 2px solid white;
+   outline-offset: 8px;
  }
  body .read:checked + label + input + .panel {
    right: 0;
+   visibility: visible;
  }
  body .read:checked + label {
    width: calc(100% - 420px);
@@ -316,10 +355,9 @@ Jamie Coulter
    position: absolute;
    top: 0;
    left: 0;
-   z-index: 3;
-   height: 100vh;
+   height: 100%;
    transition: all 0.2s;
-   z-index: 10;
+   z-index: 20;
    width: 0;
    background: rgba(56, 37, 99, 0.38);
  }
@@ -361,7 +399,7 @@ Jamie Coulter
  body input[type=radio][name=planet].planet1:checked + label + input::after {
    display: none;
  }
- body input[type=radio][name=planet].planet1:checked + label + div .solar_systm:nth-of-type(1) {
+ body input[type=radio][name=planet].planet1:checked + label + div .solar_systm:nth-of-type(1) .planet_description {
    pointer-events: all;
  }
  body input[type=radio][name=planet].planet1:checked + label + div .solar_systm:nth-of-type(1) .planet {
@@ -496,7 +534,7 @@ Jamie Coulter
  body input[type=radio][name=planet].planet2:checked + label + input + label + input::after {
    display: none;
  }
- body input[type=radio][name=planet].planet2:checked + label + input + label + div .solar_systm:nth-of-type(2) {
+ body input[type=radio][name=planet].planet2:checked + label + input + label + div .solar_systm:nth-of-type(2) .planet_description {
    pointer-events: all;
  }
  body input[type=radio][name=planet].planet2:checked + label + input + label + div .solar_systm:nth-of-type(1) .planet {
@@ -634,7 +672,7 @@ Jamie Coulter
  body input[type=radio][name=planet].planet3:checked + label + input + label + input + label + input::after {
    display: none;
  }
- body input[type=radio][name=planet].planet3:checked + label + input + label + input + label + div .solar_systm:nth-of-type(3) {
+ body input[type=radio][name=planet].planet3:checked + label + input + label + input + label + div .solar_systm:nth-of-type(3) .planet_description {
    pointer-events: all;
  }
  body input[type=radio][name=planet].planet3:checked + label + input + label + input + label + div .solar_systm:nth-of-type(1) .planet {
@@ -775,7 +813,7 @@ Jamie Coulter
  body input[type=radio][name=planet].planet4:checked + label + input + label + input + label + input + label + input::after {
    display: none;
  }
- body input[type=radio][name=planet].planet4:checked + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(4) {
+ body input[type=radio][name=planet].planet4:checked + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(4) .planet_description {
    pointer-events: all;
  }
  body input[type=radio][name=planet].planet4:checked + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(1) .planet {
@@ -919,7 +957,7 @@ Jamie Coulter
  body input[type=radio][name=planet].planet5:checked + label + input + label + input + label + input + label + input + label + input::after {
    display: none;
  }
- body input[type=radio][name=planet].planet5:checked + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(5) {
+ body input[type=radio][name=planet].planet5:checked + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(5) .planet_description {
    pointer-events: all;
  }
  body input[type=radio][name=planet].planet5:checked + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(1) .planet {
@@ -1066,7 +1104,7 @@ Jamie Coulter
  body input[type=radio][name=planet].planet6:checked + label + input + label + input + label + input + label + input + label + input + label + input::after {
    display: none;
  }
- body input[type=radio][name=planet].planet6:checked + label + input + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(6) {
+ body input[type=radio][name=planet].planet6:checked + label + input + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(6) .planet_description {
    pointer-events: all;
  }
  body input[type=radio][name=planet].planet6:checked + label + input + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(1) .planet {
@@ -1216,7 +1254,7 @@ Jamie Coulter
  body input[type=radio][name=planet].planet7:checked + label + input + label + input + label + input + label + input + label + input + label + input + label + input::after {
    display: none;
  }
- body input[type=radio][name=planet].planet7:checked + label + input + label + input + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(7) {
+ body input[type=radio][name=planet].planet7:checked + label + input + label + input + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(7) .planet_description {
    pointer-events: all;
  }
  body input[type=radio][name=planet].planet7:checked + label + input + label + input + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(1) .planet {
@@ -1369,7 +1407,7 @@ Jamie Coulter
  body input[type=radio][name=planet].planet8:checked + label + input + label + input + label + input + label + input + label + input + label + input + label + input + label + input::after {
    display: none;
  }
- body input[type=radio][name=planet].planet8:checked + label + input + label + input + label + input + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(8) {
+ body input[type=radio][name=planet].planet8:checked + label + input + label + input + label + input + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(8) .planet_description {
    pointer-events: all;
  }
  body input[type=radio][name=planet].planet8:checked + label + input + label + input + label + input + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(1) .planet {
@@ -1525,7 +1563,7 @@ Jamie Coulter
  body input[type=radio][name=planet].planet9:checked + label + input + label + input + label + input + label + input + label + input + label + input + label + input + label + input + label + input::after {
    display: none;
  }
- body input[type=radio][name=planet].planet9:checked + label + input + label + input + label + input + label + input + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(9) {
+ body input[type=radio][name=planet].planet9:checked + label + input + label + input + label + input + label + input + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(9) .planet_description {
    pointer-events: all;
  }
  body input[type=radio][name=planet].planet9:checked + label + input + label + input + label + input + label + input + label + input + label + input + label + input + label + input + label + div .solar_systm:nth-of-type(1) .planet {
@@ -2201,8 +2239,10 @@ Jamie Coulter
    right: -520px;
    width: 300px;
    top: 0;
-   height: 100vh;
+   height: calc(100% - 10px);
    transition: all 0.2s;
+   z-index: 20;
+   visibility: hidden;
    color: black;
    background: white;
    padding: 10px 60px 0px 60px;
@@ -2231,6 +2271,7 @@ Jamie Coulter
  body .panel img {
    border-radius: 2px;
    width: 100%;
+   height: auto;
  }
  body .panel h1 {
    text-transform: uppercase;
@@ -2266,7 +2307,134 @@ Jamie Coulter
    margin-top: 8px;
  }
  body .panel p {
-   color: #a0a0a0;
+   color: #666;
    font-size: 12px;
    line-height: 20px;
+ }
+
+ @media (max-width: 700px) {
+   body .logo {
+     top: 20px;
+   }
+   /* Planet menu becomes a row of nine previews, Mercury first */
+   body label.menu:nth-of-type(n) {
+     top: 90px;
+     left: calc(50% - 15px + var(--slot) * min(38px, 11vw));
+     width: 30px;
+     height: 30px;
+   }
+   body label.menu.mercury {
+     --slot: -4;
+   }
+   body label.menu.venus {
+     --slot: -3;
+   }
+   body label.menu.earth {
+     --slot: -2;
+   }
+   body label.menu.mars {
+     --slot: -1;
+   }
+   body label.menu.jupiter {
+     --slot: 0;
+   }
+   body label.menu.saturn {
+     --slot: 1;
+   }
+   body label.menu.uranus {
+     --slot: 2;
+   }
+   body label.menu.neptune {
+     --slot: 3;
+   }
+   body label.menu.pluto {
+     --slot: 4;
+   }
+   body label.menu .info {
+     position: absolute;
+     left: 0;
+     width: 1px;
+     height: 1px;
+     overflow: hidden;
+     clip-path: inset(50%);
+   }
+   body .solar {
+     top: 0;
+   }
+   body .solar_systm .planet {
+     bottom: calc(-1200px + min(335px, 54vh));
+   }
+   body .solar_systm .planet_description {
+     width: calc(100vw - 32px);
+   }
+   body .solar_systm .planet_description h1 {
+     letter-spacing: 10px;
+   }
+   body .solar_systm .planet_description p {
+     letter-spacing: 2px;
+     line-height: 22px;
+   }
+   /* One shared orbit, with the moons brought inside the narrow view */
+   body .solar_systm .planet[class] .trajectory[class] {
+     width: 1340px;
+     height: 1340px;
+     left: -72px;
+     top: -72px;
+   }
+   body .solar_systm .planet.mars .phoebos,
+   body .solar_systm .planet.jupiter .lo,
+   body .solar_systm .planet.saturn .titan,
+   body .solar_systm .planet.uranus .miranda,
+   body .solar_systm .planet.neptune .triton {
+     left: 370px;
+     top: -157px;
+   }
+   body .solar_systm .planet.jupiter .europa,
+   body .solar_systm .planet.saturn .dione,
+   body .solar_systm .planet.uranus .ariel,
+   body .solar_systm .planet.neptune .proteus {
+     left: 500px;
+     top: -170px;
+   }
+   body .solar_systm .planet.earth .moon,
+   body .solar_systm .planet.mars .deimos,
+   body .solar_systm .planet.jupiter .ganymede,
+   body .solar_systm .planet.saturn .enceladus,
+   body .solar_systm .planet.uranus .umbriel,
+   body .solar_systm .planet.neptune .nereid {
+     left: 630px;
+     top: -157px;
+   }
+   /* Panel fills the screen under a "Back" bar */
+   body .panel {
+     box-sizing: border-box;
+     width: 100%;
+     right: -100%;
+     top: 56px;
+     height: calc(100% - 56px);
+     padding: 0 24px 24px;
+     overflow: auto;
+   }
+   body .panel h1 {
+     padding-top: 24px;
+   }
+   body label.closeBig {
+     height: 56px;
+     background: #261a43;
+   }
+   body .read:checked + label {
+     width: 100%;
+   }
+   body label.closeBig::after {
+     font-size: 18px;
+   }
+ }
+
+ @media (prefers-reduced-motion: reduce) {
+   *,
+   *::before,
+   *::after {
+     animation: none !important;
+     transition: none !important;
+   }
  }
